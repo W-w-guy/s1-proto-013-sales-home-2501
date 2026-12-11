@@ -1,0 +1,83 @@
+=== Ubuntu verification log ===
+OS: Ubuntu 24.04.5 LTS
+Python: Python 3.12.3
+Commit: __COMMIT__
+sha256sum -c: OK 37 / FAIL 0
+
+--- 1) tools/gen.py ---
+WROTE docs/index.html 13018 bytes
+WROTE docs/range_week.html 13018 bytes
+WROTE docs/range_month.html 13018 bytes
+WROTE docs/range_quarter.html 13021 bytes
+WROTE docs/state_empty.html 13018 bytes
+WROTE docs/state_card_error.html 13018 bytes
+WROTE docs/INTERACTION.md 2387 bytes
+WROTE docs/ELEMENTS.md 547 bytes
+cards=6 tasks=4 sla=3 frames=4
+
+--- 2) tools/verify.py ---
+[PASS] AC1 六张指标卡名称与工单逐字逐序相等 实测=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额'] 期望=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额']
+[PASS] AC1 六张卡两两不同（不是同一张复制六次） 实测 6 张，互异 6 个
+[PASS] AC1 正常态下六张卡逐个渲染且状态均为 normal 实测=['new_leads', 'pending_first', 'visits', 'quotes', 'signed_area', 'signed_amount']
+[PASS] AC1 每张卡都带环比升降箭头（6 个 delta 逐个） 实测 6 个：[('up', '↑ +20.0%'), ('up', '↑ +33.3%'), ('down', '↓ -16.1%'), ('up', '↑ +28.6%'), ('down', '↓ -14.7%'), ('down', '↓ -12.3%')]
+[PASS] AC1 六张卡的箭头方向与前后值一致（逐个核对，不是恒定同一箭头） 实测=['up', 'up', 'down', 'up', 'down', 'down'] 期望=['up', 'up', 'down', 'up', 'down', 'down']
+[PASS] AC1 六张卡里同时存在升与降（证明不是一刀切渲染同一箭头） 方向集合=['down', 'up']
+[PASS] AC1 本月签约面积的单位是「平方米」（工单逐字） 页面含平方米=True engine.AREA_UNIT=平方米 期望=平方米
+[PASS] AC1 本月签约金额的单位是「元」（工单逐字） 页面含元=True engine.AMOUNT_UNIT=元 期望=元
+[PASS] AC1 金额按千分位显示且不带小数（工单要求以元显示） 实测=['1,846,000']
+[PASS] AC1 反向对照：卡名改一字后必须判不等 改后=本月新增线索数
+[PASS] AC2 SLA 预警区三条线索逐个渲染（1 已超时 + 2 未超时） 实测 3 条：[('L-0001', 'overdue'), ('L-0002', 'soon'), ('L-0003', 'soon')]
+[PASS] AC2 已超时那条标红（class=overdue）且状态为 overdue 超时条=['L-0001']
+[PASS] AC2 未超时那两条显示剩余分钟数（含「剩余」与数字） 剩余文本=['剩余 25 分钟', '剩余 50 分钟']
+[PASS] AC2 超时那条不写「剩余」而是写「已超时 N 分钟」 超时文本=['已超时 35 分钟']
+[PASS] AC2 阈值恰为 60 分钟：剩 50 判 soon、剩 25 判 soon、-35 判 overdue sla_state(50/25/-35)=['soon', 'soon', 'overdue'] 阈值=60
+[PASS] AC2 边界：恰好 60 分钟算即将超时、61 分钟算正常（两侧都测） sla_state(60)=soon sla_state(61)=normal
+[PASS] AC3 单卡报错帧里共 6 张卡，恰好 1 张为 error 实测=[('new_leads', 'normal'), ('pending_first', 'normal'), ('visits', 'error'), ('quotes', 'normal'), ('signed_area', 'normal'), ('signed_amount', 'normal')]
+[PASS] AC3 其余 5 张在报错帧里仍为 normal（不是整排都坏） normal 数=5
+[PASS] AC3 报错的那张是 visits，且页面上确实渲染了「加载失败」 报错卡=['visits']
+[PASS] AC3 报错帧里 normal 的 5 张仍带真实数值（不是空壳占位） 带数值卡=5
+[PASS] AC3 engine 的报错卡常量与页面一致且只报一张 error_card=visits
+[PASS] AC4 四种状态帧逐个在 DOM 实测=['newbie', 'loading', 'card_error', 'page_error'] 期望=['newbie', 'loading', 'card_error', 'page_error']
+[PASS] AC4 状态帧名称与工单逐字逐序相等 实测=['新入职业务员无数据空态', '指标加载骨架', '单张指标卡报错', '整页报错'] 期望=['新入职业务员无数据空态', '指标加载骨架', '单张指标卡报错', '整页报错']
+[PASS] AC4 新入职空态给出快捷入口（新建线索） 空态含新建线索=True
+[PASS] AC4 加载骨架帧含 6 个骨架块（与 6 张卡一一对应） 骨架块=12（6 张卡 × 2 段）
+[PASS] AC4 整页报错帧给出错误码与重试入口 含错误码=True 含重试=True
+[PASS] 附加：今日任务四类逐个渲染且顺序与工单一致 实测=['待回访', '待带看', '报价待提交', '审批待处理'] 期望=['待回访', '待带看', '报价待提交', '审批待处理']
+[PASS] 附加：engine 的任务类型常量与工单逐字逐序相等（防止常量成死代码） 实测=['待回访', '待带看', '报价待提交', '审批待处理'] 期望=['待回访', '待带看', '报价待提交', '审批待处理']
+[PASS] 附加：每类任务的 kind 都落在工单四类之内（逐个核对） 实测=['审批待处理', '待回访', '待带看', '报价待提交']
+[PASS] 附加：今日任务按时间升序排列，且原始数据本身是乱序（证明排序真起作用） 排序后=['09:30', '10:30', '14:00', '16:00'] 原始=['16:00', '09:30', '14:00', '10:30']
+[PASS] 附加：勾选任务会翻转 done（逐个 idx 可判） toggle(idx=0) done=True
+[PASS] 附加：公海回收提醒两条都给出剩余天数 实测=[('示例物流三公司', '2'), ('示例能源四公司', '3')]
+[PASS] 附加：目标完成率环形图渲染且百分比与面积比一致 页面 rate=['86.8'] 计算=86.8%（520.5/600）
+[PASS] 附加：目标值 600 平方米为虚构值且与工单举例一致 target=600
+[PASS] 附加：三个快捷按钮逐个渲染 实测=['新建报价', '新建线索', '查看房态']
+[PASS] 附加：三种时间范围逐个渲染且默认本月 实测=['本周', '本月', '本季度']
+[PASS] 附加：六张指标卡各自有跳转占位页的链接映射 映射=['new_leads', 'pending_first', 'visits', 'quotes', 'signed_area', 'signed_amount']
+[PASS] 约束：企业与线索编号全部为虚构写法（示例前缀 / L- 编号） 企业=['示例智造一公司', '示例新材二公司', '示例物流三公司']
+[PASS] 约束：禁止正则 '\\d\\d\\d\\d\\d\\d\\d\\d\\d\\d\\d' 能命中违规样例（先自证有判别力） 样例长度=11
+[PASS] 约束：禁止正则 '[\\w.]+@[\\w.]+' 能命中违规样例（先自证有判别力） 样例长度=22
+[PASS] 约束：页面不含手机号与邮箱（正则 '\\d{11}' 零命中） 命中=无
+[PASS] 约束：页面不含手机号与邮箱（正则 '[\\w.]+@[\\w.]+' 零命中） 命中=无
+
+SUMMARY 42/42 PASS
+
+SUMMARY 42/42 PASS
+
+--- 3) pytest ---
+tests/test_board.py::test_quick_actions_and_ranges PASSED                [ 88%]
+tests/test_board.py::test_no_real_pii PASSED                             [ 94%]
+tests/test_board.py::test_fiction_names PASSED                           [100%]
+
+============================== 17 passed in 0.22s ==============================
+
+--- 4) tools/mutate.py ---
+[ OK ] M14 目标面积 600 改 1000（完成率变 52.1%） -> 被抓到 ['SUMMARY 40/42 PASS']
+[ OK ] M15 状态帧少了整页报错 -> 被抓到 ['gen 阶段即失败']
+[ OK ] M16 状态帧名称改字（指标加载骨架→指标加载中） -> 被抓到 ['SUMMARY 41/42 PASS']
+MUTATION PASS（16/16 被抓到）
+
+--- 5) pii_scan ---
+scanned=37 hits=0
+
+--- 6) 重跑 gen 后校验和 ---
+bad=0
