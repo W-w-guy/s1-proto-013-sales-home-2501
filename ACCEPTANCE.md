@@ -70,7 +70,7 @@
 
 **判定方式**：新业务员空态、加载骨架、整页报错各有一帧画板 —— 两条独立验证路径：路径一从主画板 HTML 抓 frame 区块与 h4 标题，路径二读四个独立状态画板文件（state_empty.html / state_loading.html / state_card_error.html / state_page_error.html）看它们打开即呈现本状态、且与 index.html 互不相同。逐对象：4 种状态帧逐个断言在 DOM，名称逐字逐序相等；4 张独立状态画板逐个断言内容。边界：空态必须给出新建线索出口、加载骨架必须 12 个骨架块（6 张卡 × 2 段）且 CSS 宽度为 60% / 80%、整页报错必须给错误码 BOARD_UNAVAILABLE 与重试入口。反证：删掉整页报错帧后 gen 阶段即失败（M15）、状态名改字后变红（M16）、把 newbie 分支改坏后独立画板断言变红（M22）。
 
-**复核命令**：`python tools/verify.py   # 看 [PASS] [AC4] 共 11 条`
+**复核命令**：`python tools/verify.py   # 看 [PASS] [AC4] 共 10 条`
 
 **实际输出原文**：
 
