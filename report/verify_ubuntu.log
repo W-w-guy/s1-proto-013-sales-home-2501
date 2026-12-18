@@ -1,5 +1,3 @@
-/tmp/v2501_rw/pkg/checks.py:359: SyntaxWarning: invalid escape sequence '\d'
-  SAMPLES = [("\d" * 11, "138" + "0" * 8),
 [PASS] [AC1] 六张指标卡名称与工单逐字逐序相等 实测=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额'] 期望=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额']
 [PASS] [AC1] 六张卡两两不同（不是同一张复制六次） 实测 6 张，互异 6 个
 [PASS] [AC1] 正常态下六张卡逐个渲染且状态均为 normal 实测=['new_leads', 'pending_first', 'visits', 'quotes', 'signed_area', 'signed_amount']
