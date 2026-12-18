@@ -1,0 +1,70 @@
+[PASS] [AC1] 六张指标卡名称与工单逐字逐序相等 实测=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额'] 期望=['本月新增线索', '待首次响应线索', '本月带看次数', '在谈报价单数', '本月签约面积', '本月签约金额']
+[PASS] [AC1] 六张卡两两不同（不是同一张复制六次） 实测 6 张，互异 6 个
+[PASS] [AC1] 正常态下六张卡逐个渲染且状态均为 normal 实测=['new_leads', 'pending_first', 'visits', 'quotes', 'signed_area', 'signed_amount']
+[PASS] [AC1] 每张卡都带环比升降箭头（6 个 delta 逐个） 实测 6 个：[('up', '↑ +20.0%'), ('up', '↑ +33.3%'), ('down', '↓ -16.1%'), ('up', '↑ +28.6%'), ('down', '↓ -14.7%'), ('down', '↓ -12.3%')]
+[PASS] [AC1] 六张卡的箭头方向与前后值一致（逐个核对，不是恒定同一箭头） 实测=['up', 'up', 'down', 'up', 'down', 'down'] 期望=['up', 'up', 'down', 'up', 'down', 'down']
+[PASS] [AC1] 六张卡里同时存在升与降（证明不是一刀切渲染同一箭头） 方向集合=['down', 'up']
+[PASS] [AC1] 本月签约面积的单位是「平方米」（工单逐字） 页面含平方米=True engine.AREA_UNIT=平方米 期望=平方米
+[PASS] [AC1] 本月签约金额的单位是「元」（工单逐字） 页面含元=True engine.AMOUNT_UNIT=元 期望=元
+[PASS] [AC1] 金额按千分位显示且不带小数（工单要求以元显示） 实测=['1,846,000']
+[PASS] [AC1] 反向对照：卡名改一字后必须判不等 改后=本月新增线索数
+[PASS] [AC2] SLA 预警区三条线索逐个渲染（1 已超时 + 2 未超时） 实测 3 条：[('L-0001', 'overdue'), ('L-0002', 'soon'), ('L-0003', 'soon')]
+[PASS] [AC2] 已超时那条标红（class=overdue）且状态为 overdue 超时条=['L-0001']
+[PASS] [AC2] 未超时那两条显示剩余分钟数（含「剩余」与数字） 剩余文本=['剩余 25 分钟', '剩余 50 分钟']
+[PASS] [AC2] 超时那条不写「剩余」而是写「已超时 N 分钟」 超时文本=['已超时 35 分钟']
+[PASS] [AC2] 阈值恰为 60 分钟：剩 50 判 soon、剩 25 判 soon、-35 判 overdue sla_state(50/25/-35)=['soon', 'soon', 'overdue'] 阈值=60
+[PASS] [AC2] 边界：恰好 60 分钟算即将超时、61 分钟算正常（两侧都测） sla_state(60)=soon sla_state(61)=normal
+[PASS] [AC2] SLA 预警区截图存在且为真 PNG（宽 1440、字节数 ≥ 2000） 实测 size=(1440, 207) bytes=20511
+[PASS] [AC3] 单卡报错独立画板（state_card_error.html）里共 6 张卡，恰好 1 张为 error 实测=[('new_leads', 'normal'), ('pending_first', 'normal'), ('visits', 'error'), ('quotes', 'normal'), ('signed_area', 'normal'), ('signed_amount', 'normal')]
+[PASS] [AC3] 其余 5 张在报错画板里仍为 normal（不是整排都坏） normal 数=5
+[PASS] [AC3] 报错的那张是 visits，且画板上渲染了「加载失败」 报错卡=['visits']
+[PASS] [AC3] 报错画板里 normal 的 5 张仍带真实数值（不是空壳） 带数值卡=5
+[PASS] [AC3] 主画板单卡报错帧同样是 1 error + 5 normal 实测=[('new_leads', 'normal'), ('pending_first', 'normal'), ('visits', 'error'), ('quotes', 'normal'), ('signed_area', 'normal'), ('signed_amount', 'normal')]
+[PASS] [AC3] engine 的报错卡常量与页面一致且只报一张 error_card=visits
+[PASS] [AC4] 四种状态帧逐个在 DOM 实测=['newbie', 'loading', 'card_error', 'page_error'] 期望=['newbie', 'loading', 'card_error', 'page_error']
+[PASS] [AC4] 状态帧名称与工单逐字逐序相等 实测=['新入职业务员无数据空态', '指标加载骨架', '单张指标卡报错', '整页报错'] 期望=['新入职业务员无数据空态', '指标加载骨架', '单张指标卡报错', '整页报错']
+[PASS] [AC4] 新入职空态给出快捷入口（新建线索） 空态含新建线索=True
+[PASS] [AC4] 加载骨架帧含 12 个骨架块（6 张卡 × 2 段） 骨架块=12
+[PASS] [AC4] 整页报错帧给出错误码与重试入口 含错误码=True 含重试=True
+[PASS] [AC4] 独立画板 state_empty.html 打开即呈现新入职空态（不是正常看板） state=newbie 文本=True 指标卡数=0
+[PASS] [AC4] 独立画板 state_loading.html 打开即呈现骨架（12 块、无真实数值卡） 骨架块=28 真实卡=0
+[PASS] [AC4] 独立画板 state_page_error.html 打开即呈现整页报错（错误码 + 重试、无指标卡） 
+[PASS] [AC4] 整页报错画板含 BOARD_UNAVAILABLE 与「重新加载」且没有正常指标卡 错误码=True 重试=True 指标卡数=0
+[PASS] [AC4] 三张独立状态画板互不相同（不是 index.html 的副本） 五个文件互异哈希数=5
+[PASS] [附加] index.html 的 6 张卡显示值与期望字面量逐项相等 实测=['48', '12', '26', '9', '520.5', '1,846,000'] 期望=['48', '12', '26', '9', '520.5', '1,846,000']
+[PASS] [附加] range_week.html 的 6 张卡显示值与期望字面量逐项相等 实测=['12', '3', '6', '2', '126.0', '420,000'] 期望=['12', '3', '6', '2', '126.0', '420,000']
+[PASS] [附加] range_month.html 的 6 张卡显示值与期望字面量逐项相等 实测=['48', '12', '26', '9', '520.5', '1,846,000'] 期望=['48', '12', '26', '9', '520.5', '1,846,000']
+[PASS] [附加] range_quarter.html 的 6 张卡显示值与期望字面量逐项相等 实测=['135', '30', '71', '24', '1485.0', '5,210,000'] 期望=['135', '30', '71', '24', '1485.0', '5,210,000']
+[PASS] [附加] range_week.html 的目标面积 200 平方米、完成率 63.0%、标签「本周目标完成率」 实测 rate=63.0 target=200 标签命中=True
+[PASS] [附加] range_month.html 的目标面积 600 平方米、完成率 86.8%、标签「本月目标完成率」 实测 rate=86.8 target=600 标签命中=True
+[PASS] [附加] range_quarter.html 的目标面积 1800 平方米、完成率 82.5%、标签「本季度目标完成率」 实测 rate=82.5 target=1800 标签命中=True
+[PASS] [附加] 本周/本月/本季度三份画板内容互不相同（不是同一份改了胶囊高亮） 三份主画板互异=3
+[PASS] [附加] 时间范围胶囊是指向各自画板的真链接（href 三个互不相同） 实测=['range_week.html', 'range_month.html', 'range_quarter.html'] 期望=['range_week.html', 'range_month.html', 'range_quarter.html']
+[PASS] [附加] 页面脚本不再对 [data-range] 绑定点击监听（旧 bug：冒泡清空胶囊） 含旧监听=False
+[PASS] [附加] 主画板默认范围「本月」胶囊带 on 高亮 含 on 高亮=True
+[PASS] [附加] 6 张指标卡各带 href，且指向 6 个互不相同的列表占位页 实测=['list_new_leads.html', 'list_pending_first.html', 'list_visits.html', 'list_quotes.html', 'list_signed_area.html', 'list_signed_amount.html']
+[PASS] [附加] 6 个列表占位页文件都存在 存在={'list_new_leads.html': True, 'list_pending_first.html': True, 'list_visits.html': True, 'list_quotes.html': True, 'list_signed_area.html': True, 'list_signed_amount.html': True}
+[PASS] [附加] 每个列表占位页含它自己的卡片 key 与卡名（不是同一份复制六次） 逐页=[True, True, True, True, True, True]
+[PASS] [附加] SLA 三条线索各带链接且指向 3 个线索详情占位页 实测=['lead_L-0001.html', 'lead_L-0002.html', 'lead_L-0003.html']
+[PASS] [附加] 3 个线索详情占位页文件都存在且含各自的线索编号 逐页={'lead_L-0001.html': True, 'lead_L-0002.html': True, 'lead_L-0003.html': True}
+[PASS] [附加] 交互说明逐条写明「触发 → 效果」六类交互都在 逐条={'点击指标卡→列表占位页': True, '点击预警线索→线索详情占位页': True, '时间范围切换→对应画板且列出变化区块': True, '勾选任务→data-done 与计数': True, '状态帧胶囊→切帧': True, '快捷按钮→占位提示': True}
+[PASS] [附加] 交互说明列出每张卡去的列表占位页（6 张卡逐条） 逐页={'list_new_leads.html': True, 'list_pending_first.html': True, 'list_visits.html': True, 'list_quotes.html': True, 'list_signed_area.html': True, 'list_signed_amount.html': True}
+[PASS] [附加] 7 张截图都存在且为真 PNG（不是空文件） 逐张={'shots/sla_warning.png': (1440, 207), 'shots/state_empty.png': (1440, 900), 'shots/state_loading.png': (1440, 900), 'shots/state_card_error.png': (1440, 900), 'shots/state_page_error.png': (1440, 900), 'shots/range_week.png': (1440, 900), 'shots/range_quarter.png': (1440, 900)}
+[PASS] [附加] 空态/报错截图的字节各不相同（不是同一张图复制） 互异=5
+[PASS] [附加] 骨架块宽度是有效 CSS（width:60% 与 width:80%，全文不含 %%） 含双百分号=False 含60%=True 含80%=True
+[PASS] [附加] 今日任务四类逐个渲染且顺序与工单一致 实测=['待回访', '待带看', '报价待提交', '审批待处理'] 期望=['待回访', '待带看', '报价待提交', '审批待处理']
+[PASS] [附加] engine 的任务类型常量与工单逐字逐序相等（防止常量成死代码） 实测=['待回访', '待带看', '报价待提交', '审批待处理'] 期望=['待回访', '待带看', '报价待提交', '审批待处理']
+[PASS] [附加] 今日任务按时间升序排列，且原始数据本身是乱序（证明排序真起作用） 排序后=['09:30', '10:30', '14:00', '16:00'] 原始=['16:00', '09:30', '14:00', '10:30']
+[PASS] [附加] 公海回收提醒两条都给出剩余天数 实测=[('示例物流三公司', '2 天'), ('示例能源四公司', '3 天')]
+[PASS] [附加] 目标完成率环形图渲染且百分比与面积比一致 页面 rate=['86.8'] 计算=86.8%（520.5/600）
+[PASS] [附加] 三个快捷按钮逐个渲染 实测=['新建报价', '新建线索', '查看房态']
+[PASS] [附加] 三种时间范围逐个渲染且默认本月 实测=['本周', '本月', '本季度']
+[PASS] [约束] 企业与线索编号全部为虚构写法（示例前缀 / L- 编号） 企业=['示例智造一公司', '示例新材二公司', '示例物流三公司']
+[PASS] [约束] 禁止正则 '\\d\\d\\d\\d\\d\\d\\d\\d\\d\\d\\d' 能命中违规样例（先自证有判别力） 样例长度=11
+[PASS] [约束] 禁止正则 '[\\w.]+@[\\w.]+' 能命中违规样例（先自证有判别力） 样例长度=22
+[PASS] [约束] 页面不含手机号与邮箱（正则 '\\d{11}' 零命中） 命中=无
+[PASS] [约束] 页面不含手机号与邮箱（正则 '[\\w.]+@[\\w.]+' 零命中） 命中=无
+
+SUMMARY 66/66 PASS
+
+SUMMARY 66/66 PASS

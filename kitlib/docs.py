@@ -57,8 +57,9 @@ def readme(spec, n_verify):
          "## 一条命令复跑", "", "```",
          "python tools/gen.py             # 重新生成 docs/ 下全部交付物",
          "python tools/verify.py          # 逐条断言 AC（%d 条），任何一条失败即非零退出" % n_verify,
-         "python -m pytest tests -q       # 用例逐条比对 CSV 期望值",
+         "python -m pytest tests -q       # %s" % spec.get("pytest_desc", "用例逐条比对期望值"),
          "python tools/mutate.py          # 变异测试：改坏引擎 %d 处，每处都必须让 verify 变红" % len(spec["mutations"]),
+         "python tools/shots.py           # 用真实无头浏览器重出 docs/shots/*.png（需 playwright + Edge/Chromium）",
          "python tools/build_docs.py      # 由实跑结果重生成 README / DATA_PROVENANCE / ACCEPTANCE",
          "python tools/make_zip.py        # 打包 + SHA256SUMS", "```", ""]
     deps = spec.get("deps")
@@ -68,13 +69,14 @@ def readme(spec, n_verify):
         L += [""]
     L += ["## 目录", "", "| 路径 | 内容 |", "| --- | --- |",
           "| `%s` | 业务规则引擎 + 示例定义 + 情形编号 |" % spec["engine_rel"],
-          "| `%s` | 逐例 Markdown 渲染 |" % spec["render_rel"]]
+          "| `%s` | %s |" % (spec["render_rel"], spec.get("render_desc", "逐例 Markdown 渲染"))]
     for path, desc in spec["deliverables"]:
         L.append("| `%s` | %s |" % (path, desc))
     L += ["| `tools/verify.py` | AC 断言器（%d 条，非零退出可接 CI） |" % n_verify,
           "| `tools/mutate.py` | 变异测试（%d 处） |" % len(spec["mutations"]),
           "| `tools/pii_scan.py` | PII 扫描（手机 / 邮箱 / 身份证 / 银行卡） |",
-          "| `report/` | 本次双平台实跑日志（打包时快照，不参与校验和） |", "",
+          "| `tools/shots.py` | 截图（真实无头浏览器渲染，缺浏览器时明说未跑） |",
+          "| `report/` | 实跑日志快照（verify/mutate/pytest/gen/pii；不进校验和） |", "",
           "## 口径说明", ""]
     L += ["- " + x for x in spec["rules"]]
     L += [""]

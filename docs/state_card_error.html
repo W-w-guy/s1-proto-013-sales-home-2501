@@ -8,11 +8,14 @@ color:#1f2329;background:#f3f4f6}
 .wrap{padding:16px;width:1440px}
 .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .hd h1{margin:0;font-size:18px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.pill{padding:3px 12px;border:1px solid #dcdfe6;border-radius:14px;font-size:12px;cursor:pointer;background:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.pill{padding:3px 12px;border:1px solid #dcdfe6;border-radius:14px;font-size:12px;cursor:pointer;background:#fff;
+text-decoration:none;color:#1f2329}
 .pill.on{background:#e8f3ff;border-color:#1668dc;color:#1668dc}
 .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
-.card{background:#fff;border:1px solid #eceef1;border-radius:8px;padding:12px}
+.card{background:#fff;border:1px solid #eceef1;border-radius:8px;padding:12px;display:block;
+text-decoration:none;color:inherit}
+.card:hover{border-color:#1668dc}
 .card .lb{color:#646a73;font-size:12px}
 .card .vl{font-size:22px;font-weight:600;margin:4px 0}
 .card .un{font-size:12px;color:#646a73;margin-left:2px;font-weight:400}
@@ -40,56 +43,31 @@ cursor:pointer;font-size:12px}
 .ring .num{font-size:26px;font-weight:600}
 .err{color:#d4380d}
 .sk{background:#eceef1;border-radius:4px;height:14px;margin:6px 0}
+a.link{color:#1668dc;text-decoration:none}
+a.link:hover{text-decoration:underline}
 </style></head>
 <body data-range="本月" data-tasks-done="0">
 
-<div class="wrap" id="board" data-page="SL-HOME" data-path="/sales/home" data-range="本月">
+<div class="wrap" id="board" data-page="SL-HOME" data-path="/sales/home" data-range="本月" data-state="card_error">
   <div class="hd"><h1>业务看板</h1><div><button class="btn primary" data-quick="新建线索">新建线索</button><button class="btn primary" data-quick="新建报价">新建报价</button><button class="btn primary" data-quick="查看房态">查看房态</button></div></div>
-  <div class="bar">时间范围：<button class="pill" data-range="本周">本周</button><button class="pill on" data-range="本月">本月</button><button class="pill" data-range="本季度">本季度</button></div>
-  <div class="cards" id="cardRow"><div class="card" data-card="new_leads" data-card-state="normal"><div class="lb">本月新增线索</div><div class="vl">48<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +20.0%</div></div><div class="card" data-card="pending_first" data-card-state="normal"><div class="lb">待首次响应线索</div><div class="vl">12<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +33.3%</div></div><div class="card" data-card="visits" data-card-state="normal"><div class="lb">本月带看次数</div><div class="vl">26<span class="un">次</span></div><div class="delta down" data-delta="down">↓ -16.1%</div></div><div class="card" data-card="quotes" data-card-state="normal"><div class="lb">在谈报价单数</div><div class="vl">9<span class="un">单</span></div><div class="delta up" data-delta="up">↑ +28.6%</div></div><div class="card" data-card="signed_area" data-card-state="normal"><div class="lb">本月签约面积</div><div class="vl">520.5<span class="un">平方米</span></div><div class="delta down" data-delta="down">↓ -14.7%</div></div><div class="card" data-card="signed_amount" data-card-state="normal"><div class="lb">本月签约金额</div><div class="vl">1,846,000<span class="un">元</span></div><div class="delta down" data-delta="down">↓ -12.3%</div></div></div>
-  <div class="grid2">
-    <div>
-      <div class="panel"><h3>今日任务</h3><table class="tbl" id="taskTable"><thead><tr><th></th><th>类型</th><th>时间</th><th>内容</th></tr></thead><tbody><tr data-task-row="0" data-done="0" data-kind="待回访"><td><input type="checkbox" data-task-idx="0"></td><td><span class="tag">待回访</span></td><td>09:30</td><td>回访示例智造一公司</td></tr><tr data-task-row="1" data-done="0" data-kind="待带看"><td><input type="checkbox" data-task-idx="1"></td><td><span class="tag">待带看</span></td><td>10:30</td><td>带看 A 座 301 单元</td></tr><tr data-task-row="2" data-done="0" data-kind="报价待提交"><td><input type="checkbox" data-task-idx="2"></td><td><span class="tag">报价待提交</span></td><td>14:00</td><td>示例新材二公司报价单</td></tr><tr data-task-row="3" data-done="0" data-kind="审批待处理"><td><input type="checkbox" data-task-idx="3"></td><td><span class="tag">审批待处理</span></td><td>16:00</td><td>折扣审批 1 单</td></tr></tbody></table></div>
-      <div class="panel"><h3>SLA 预警（首次响应）</h3><table class="tbl" id="slaTable"><thead><tr><th>线索</th><th>首次响应</th><th>状态</th></tr></thead><tbody><tr data-sla="L-0001" data-sla-state="overdue"><td>示例智造一公司</td><td class="overdue">已超时 35 分钟</td><td class="overdue">超时</td></tr><tr data-sla="L-0002" data-sla-state="soon"><td>示例新材二公司</td><td class="soon">剩余 25 分钟</td><td class="soon">未超时</td></tr><tr data-sla="L-0003" data-sla-state="soon"><td>示例物流三公司</td><td class="soon">剩余 50 分钟</td><td class="soon">未超时</td></tr></tbody></table></div>
-    </div>
-    <div>
-      <div class="panel"><h3>本月目标</h3><div class="ring" id="targetRing" data-rate="86.8" data-target="600"><svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#eceef1" stroke-width="10"/><circle cx="44" cy="44" r="36" fill="none" stroke="#1668dc" stroke-width="10" stroke-dasharray="196.3 226.2" transform="rotate(-90 44 44)"/></svg><div><div class="num">86.8%</div><div class="lb">本月目标完成率（目标 600 平方米）</div></div></div></div>
-      <div class="panel"><h3>即将回收到公海</h3><table class="tbl" id="seaTable"><thead><tr><th>企业</th><th>距回收</th></tr></thead><tbody><tr data-sea="示例物流三公司"><td>示例物流三公司</td><td>2 天</td></tr><tr data-sea="示例能源四公司"><td>示例能源四公司</td><td>3 天</td></tr></tbody></table></div>
-      <div class="panel"><h3>快捷操作</h3><button class="btn primary" data-quick="新建线索">新建线索</button><button class="btn primary" data-quick="新建报价">新建报价</button><button class="btn primary" data-quick="查看房态">查看房态</button></div>
-      <p id="placeholder" class="lb"></p>
-    </div>
-  </div>
-  <div class="panel"><h3>状态帧</h3><div class="bar"><button class="pill" data-state="newbie">新入职业务员无数据空态</button><button class="pill" data-state="loading">指标加载骨架</button><button class="pill" data-state="card_error">单张指标卡报错</button><button class="pill" data-state="page_error">整页报错</button></div><div class="frame" id="frame-newbie" data-frame="newbie"><h4>新入职业务员无数据空态</h4><p class="empty">还没有属于你的线索与商机。可以先用右侧快捷按钮建一条线索。</p><p><button class="btn primary">新建线索</button></p></div><div class="frame" id="frame-loading" data-frame="loading"><h4>指标加载骨架</h4><div class="cards"><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div><div class="card"><div class="sk" style="width:60%%"></div><div class="sk" style="width:80%%;height:22px"></div></div></div></div><div class="frame" id="frame-card_error" data-frame="card_error"><h4>单张指标卡报错</h4><div class="cards"><div class="card" data-card="new_leads" data-card-state="normal"><div class="lb">本月新增线索</div><div class="vl">48<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +20.0%</div></div><div class="card" data-card="pending_first" data-card-state="normal"><div class="lb">待首次响应线索</div><div class="vl">12<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +33.3%</div></div><div class="card err" data-card="visits" data-card-state="error"><div class="lb">本月带看次数</div><div class="vl">加载失败</div><div class="err">该指标获取失败，其余指标不受影响</div></div><div class="card" data-card="quotes" data-card-state="normal"><div class="lb">在谈报价单数</div><div class="vl">9<span class="un">单</span></div><div class="delta up" data-delta="up">↑ +28.6%</div></div><div class="card" data-card="signed_area" data-card-state="normal"><div class="lb">本月签约面积</div><div class="vl">520.5<span class="un">平方米</span></div><div class="delta down" data-delta="down">↓ -14.7%</div></div><div class="card" data-card="signed_amount" data-card-state="normal"><div class="lb">本月签约金额</div><div class="vl">1,846,000<span class="un">元</span></div><div class="delta down" data-delta="down">↓ -12.3%</div></div></div><p class="lb">报错的是 visits，其余 5 张正常显示。</p></div><div class="frame" id="frame-page_error" data-frame="page_error"><h4>整页报错</h4><p class="err">看板加载失败：服务暂时不可用（错误码 BOARD_UNAVAILABLE）。</p><p><button class="btn primary">重新加载</button></p></div></div>
+  <div class="bar">时间范围：<a class="pill" data-range="本周" href="range_week.html">本周</a><a class="pill on" data-range="本月" href="range_month.html">本月</a><a class="pill" data-range="本季度" href="range_quarter.html">本季度</a></div>
+  <div class="cards" id="cardRow"><a class="card" href="list_new_leads.html" data-card="new_leads" data-card-state="normal"><div class="lb">本月新增线索</div><div class="vl">48<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +20.0%</div></a><a class="card" href="list_pending_first.html" data-card="pending_first" data-card-state="normal"><div class="lb">待首次响应线索</div><div class="vl">12<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +33.3%</div></a><div class="card err" data-card="visits" data-card-state="error"><div class="lb">本月带看次数</div><div class="vl">加载失败</div><div class="err">该指标获取失败，其余指标不受影响</div></div><a class="card" href="list_quotes.html" data-card="quotes" data-card-state="normal"><div class="lb">在谈报价单数</div><div class="vl">9<span class="un">单</span></div><div class="delta up" data-delta="up">↑ +28.6%</div></a><a class="card" href="list_signed_area.html" data-card="signed_area" data-card-state="normal"><div class="lb">本月签约面积</div><div class="vl">520.5<span class="un">平方米</span></div><div class="delta down" data-delta="down">↓ -14.7%</div></a><a class="card" href="list_signed_amount.html" data-card="signed_amount" data-card-state="normal"><div class="lb">本月签约金额</div><div class="vl">1,846,000<span class="un">元</span></div><div class="delta down" data-delta="down">↓ -12.3%</div></a></div><div class="grid2"><div><div class="panel"><h3>今日任务</h3><table class="tbl" id="taskTable"><thead><tr><th></th><th>类型</th><th>时间</th><th>内容</th></tr></thead><tbody><tr data-task-row="0" data-done="0" data-kind="待回访"><td><input type="checkbox" data-task-idx="0"></td><td><span class="tag">待回访</span></td><td>09:30</td><td>回访示例智造一公司</td></tr><tr data-task-row="1" data-done="0" data-kind="待带看"><td><input type="checkbox" data-task-idx="1"></td><td><span class="tag">待带看</span></td><td>10:30</td><td>带看 A 座 301 单元</td></tr><tr data-task-row="2" data-done="0" data-kind="报价待提交"><td><input type="checkbox" data-task-idx="2"></td><td><span class="tag">报价待提交</span></td><td>14:00</td><td>示例新材二公司报价单</td></tr><tr data-task-row="3" data-done="0" data-kind="审批待处理"><td><input type="checkbox" data-task-idx="3"></td><td><span class="tag">审批待处理</span></td><td>16:00</td><td>折扣审批 1 单</td></tr></tbody></table></div><div class="panel"><h3>SLA 预警（首次响应）</h3><table class="tbl" id="slaTable"><thead><tr><th>线索</th><th>企业</th><th>首次响应</th><th>状态</th></tr></thead><tbody><tr data-sla="L-0001" data-sla-state="overdue"><td><a class="link" href="lead_L-0001.html" data-sla-link="L-0001">L-0001</a></td><td>示例智造一公司</td><td class="overdue">已超时 35 分钟</td><td class="overdue">超时</td></tr><tr data-sla="L-0002" data-sla-state="soon"><td><a class="link" href="lead_L-0002.html" data-sla-link="L-0002">L-0002</a></td><td>示例新材二公司</td><td class="soon">剩余 25 分钟</td><td class="soon">未超时</td></tr><tr data-sla="L-0003" data-sla-state="soon"><td><a class="link" href="lead_L-0003.html" data-sla-link="L-0003">L-0003</a></td><td>示例物流三公司</td><td class="soon">剩余 50 分钟</td><td class="soon">未超时</td></tr></tbody></table></div></div><div><div class="panel"><h3>目标完成率</h3><div class="ring" id="targetRing" data-rate="86.8" data-target="600" data-area="520.5" data-range-label="本月目标完成率"><svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="#eceef1" stroke-width="10"/><circle cx="44" cy="44" r="36" fill="none" stroke="#1668dc" stroke-width="10" stroke-dasharray="196.3 226.2" transform="rotate(-90 44 44)"/></svg><div><div class="num">86.8%</div><div class="lb">本月目标完成率（目标 600 平方米）</div></div></div></div><div class="panel"><h3>即将回收到公海</h3><table class="tbl" id="seaTable"><thead><tr><th>企业</th><th>距回收</th></tr></thead><tbody><tr data-sea="示例物流三公司"><td>示例物流三公司</td><td>2 天</td></tr><tr data-sea="示例能源四公司"><td>示例能源四公司</td><td>3 天</td></tr></tbody></table></div><div class="panel"><h3>快捷操作</h3><button class="btn primary" data-quick="新建线索">新建线索</button><button class="btn primary" data-quick="新建报价">新建报价</button><button class="btn primary" data-quick="查看房态">查看房态</button></div><p id="placeholder" class="lb"></p></div></div>
+  <div class="panel"><h3>状态帧</h3><div class="bar"><button class="pill" data-state="newbie">新入职业务员无数据空态</button><button class="pill" data-state="loading">指标加载骨架</button><button class="pill" data-state="card_error">单张指标卡报错</button><button class="pill" data-state="page_error">整页报错</button></div><div class="frame" id="frame-newbie" data-frame="newbie"><h4>新入职业务员无数据空态</h4><p class="empty">还没有属于你的线索与商机。可以先用右侧快捷按钮建一条线索。</p><p><button class="btn primary">新建线索</button></p></div><div class="frame" id="frame-loading" data-frame="loading"><h4>指标加载骨架</h4><div class="cards"><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div><div class="card" data-skeleton="1"><div class="sk" style="width:60%"></div><div class="sk" style="width:80%;height:22px"></div></div></div></div><div class="frame" id="frame-card_error" data-frame="card_error"><h4>单张指标卡报错</h4><div class="cards"><a class="card" href="list_new_leads.html" data-card="new_leads" data-card-state="normal"><div class="lb">本月新增线索</div><div class="vl">48<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +20.0%</div></a><a class="card" href="list_pending_first.html" data-card="pending_first" data-card-state="normal"><div class="lb">待首次响应线索</div><div class="vl">12<span class="un">条</span></div><div class="delta up" data-delta="up">↑ +33.3%</div></a><div class="card err" data-card="visits" data-card-state="error"><div class="lb">本月带看次数</div><div class="vl">加载失败</div><div class="err">该指标获取失败，其余指标不受影响</div></div><a class="card" href="list_quotes.html" data-card="quotes" data-card-state="normal"><div class="lb">在谈报价单数</div><div class="vl">9<span class="un">单</span></div><div class="delta up" data-delta="up">↑ +28.6%</div></a><a class="card" href="list_signed_area.html" data-card="signed_area" data-card-state="normal"><div class="lb">本月签约面积</div><div class="vl">520.5<span class="un">平方米</span></div><div class="delta down" data-delta="down">↓ -14.7%</div></a><a class="card" href="list_signed_amount.html" data-card="signed_amount" data-card-state="normal"><div class="lb">本月签约金额</div><div class="vl">1,846,000<span class="un">元</span></div><div class="delta down" data-delta="down">↓ -12.3%</div></a></div><p class="lb">报错的是 visits，其余 5 张正常显示。</p></div><div class="frame" id="frame-page_error" data-frame="page_error"><h4>整页报错</h4><p class="err">看板加载失败：服务暂时不可用（错误码 BOARD_UNAVAILABLE）。</p><p><button class="btn primary">重新加载</button></p></div></div>
 </div>
 
-<script>window.__DATA__ = {"page_id": "SL-HOME", "path": "/sales/home", "card_links": {"new_leads": "/sales/new_leads", "pending_first": "/sales/pending_first", "visits": "/sales/visits", "quotes": "/sales/quotes", "signed_area": "/sales/signed_area", "signed_amount": "/sales/signed_amount"}, "ranges": ["本周", "本月", "本季度"], "range_default": "本月", "quick_actions": ["新建线索", "新建报价", "查看房态"]};</script>
+<script>window.__DATA__ = {"page_id": "SL-HOME", "path": "/sales/home", "range": "本月", "state": "card_error", "card_links": {"new_leads": "list_new_leads.html", "pending_first": "list_pending_first.html", "visits": "list_visits.html", "quotes": "list_quotes.html", "signed_area": "list_signed_area.html", "signed_amount": "list_signed_amount.html"}, "ranges": ["本周", "本月", "本季度"], "range_default": "本月", "quick_actions": ["新建线索", "新建报价", "查看房态"]};</script>
 <script>
 (function(){
   var D = window.__DATA__ || {};
-  // 时间范围切换：切换后指标条与卡片保留（数据为原型常量），但状态写入 body 便于断言
-  var pills = Array.prototype.slice.call(document.querySelectorAll('[data-range]'));
-  pills.forEach(function(b){ b.addEventListener('click', function(){
-    pills.forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
-    document.body.setAttribute('data-range', b.getAttribute('data-range'));
-  });});
   // 勾选任务完成
   var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-task-idx]'));
   boxes.forEach(function(c){ c.addEventListener('change', function(){
     var idx = c.getAttribute('data-task-idx');
     var row = document.querySelector('[data-task-row="'+idx+'"]');
     if(row){ row.setAttribute('data-done', c.checked ? '1':'0'); }
-    var done = document.querySelectorAll('[data-done="1"]').length;
+    var done = document.querySelectorAll('[data-task-row][data-done="1"]').length;
     document.body.setAttribute('data-tasks-done', String(done));
   });});
-  // 点指标卡跳占位页
-  Array.prototype.slice.call(document.querySelectorAll('[data-card]')).forEach(function(el){
-    el.addEventListener('click', function(){
-      var k = el.getAttribute('data-card');
-      var p = document.getElementById('placeholder');
-      p.textContent = '跳转到对应列表占位页：' + (D.card_links[k]||k);
-      p.setAttribute('data-jumped', k);
-    });
-  });
   // 状态帧切换
   Array.prototype.slice.call(document.querySelectorAll('[data-state]')).forEach(function(b){
     b.addEventListener('click', function(){
@@ -98,6 +76,15 @@ cursor:pointer;font-size:12px}
       Array.prototype.slice.call(document.querySelectorAll('.frame')).forEach(function(f){f.classList.remove('on');});
       var t = document.getElementById('frame-'+b.getAttribute('data-state'));
       if(t) t.classList.add('on');
+      document.body.setAttribute('data-frame-shown', b.getAttribute('data-state'));
+    });
+  });
+  // 快捷按钮：原型内占位提示，不发起请求
+  Array.prototype.slice.call(document.querySelectorAll('[data-quick]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = document.getElementById('placeholder');
+      if(p){ p.textContent = '原型占位：' + b.getAttribute('data-quick') + '（不发起任何请求）'; }
+      document.body.setAttribute('data-quick-clicked', b.getAttribute('data-quick'));
     });
   });
 })();

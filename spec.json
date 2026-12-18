@@ -10,8 +10,8 @@
  "md": "",
  "id_col": "",
  "cols": [],
- "scale": "6 张指标卡 / 4 类今日任务 / 3 条 SLA 线索 / 2 条公海提醒 / 3 个快捷按钮 / 3 种时间范围 / 4 种状态帧 / 42 条断言",
- "intro": "本包为「业务员工作台首页业务看板 SL-HOME（/sales/home）」的可点击原型：1440 宽中保真线框、单文件静态 HTML（断网双击可用）。含 6 张指标卡（本月新增线索 / 待首次响应线索 / 本月带看次数 / 在谈报价单数 / 本月签约面积以平方米计 / 本月签约金额以元显示），每张带与上月对比的升降箭头；今日任务四类按时间排序可勾选完成；SLA 预警区已超时标红、未超时显示剩余分钟数；即将回收到公海的线索提醒；本月目标完成率环形图；三个快捷按钮；三种时间范围画板；四种状态帧（新入职空态 / 加载骨架 / 单卡报错 / 整页报错）。",
+ "scale": "6 张指标卡 / 4 类今日任务 / 3 条 SLA 线索 / 2 条公海提醒 / 3 个快捷按钮 / 3 种时间范围 / 4 种状态帧 / 6 个列表占位页 / 3 个线索详情占位页 / 7 张截图 / 66 条断言",
+ "intro": "本包为「业务员工作台首页业务看板 SL-HOME（/sales/home）」的可点击原型：1440 宽中保真线框、单文件静态 HTML（断网双击可用）。含 6 张指标卡（本月新增线索 / 待首次响应线索 / 本月带看次数 / 在谈报价单数 / 本月签约面积以平方米计 / 本月签约金额以元显示），每张带与上月对比的升降箭头，点击跳到各自列表占位页（6 个）；今日任务四类按时间排序可勾选完成；SLA 预警区已超时标红、未超时显示剩余分钟数，点击线索进线索详情占位页（3 个）；即将回收到公海的线索提醒；本月目标完成率环形图；三个快捷按钮；三种时间范围画板（本周 / 本月 / 本季度，各自一套数值与目标）；四种状态帧（新入职空态 / 加载骨架 / 单卡报错 / 整页报错）各带独立画板；docs/shots/ 下 7 张真实截图。",
  "coverage_title": "",
  "nondeterministic_note": "页面为静态 HTML，数据为脚本内固定常量，无随机、无外部请求、不读系统时间；同一脚本在任何机器重跑产出字节级一致（已在 Windows 与 Ubuntu 两侧核对 SHA256SUMS）。",
  "fiction": "全部企业名、业务员姓名与线索编号均为虚构（企业统一以「示例」前缀、线索用 L- 编号），指标数值、目标值与日期均为虚构；不含真实企业与个人信息，交付物中不出现客户名称。",
@@ -35,23 +35,48 @@
   },
   {
    "id": "range_week",
-   "title": "时间范围：本周",
+   "title": "时间范围：本周（各自一套数值与目标）",
    "frame": "week"
   },
   {
+   "id": "range_month",
+   "title": "时间范围：本月",
+   "frame": "month"
+  },
+  {
    "id": "range_quarter",
-   "title": "时间范围：本季度",
+   "title": "时间范围：本季度（各自一套数值与目标）",
    "frame": "quarter"
   },
   {
    "id": "state_empty",
-   "title": "状态帧：新入职业务员无数据空态",
-   "frame": "empty"
+   "title": "状态画板：新入职业务员无数据空态（打开即呈现）",
+   "frame": "newbie"
+  },
+  {
+   "id": "state_loading",
+   "title": "状态画板：指标加载骨架（打开即呈现）",
+   "frame": "loading"
   },
   {
    "id": "state_card_error",
-   "title": "状态帧：单张指标卡报错，其余 5 张正常",
+   "title": "状态画板：单张指标卡报错，其余 5 张正常（打开即呈现）",
    "frame": "card_error"
+  },
+  {
+   "id": "state_page_error",
+   "title": "状态画板：整页报错（打开即呈现）",
+   "frame": "page_error"
+  },
+  {
+   "id": "list_placeholder",
+   "title": "6 个列表占位页：list_new_leads / list_pending_first / list_visits / list_quotes / list_signed_area / list_signed_amount",
+   "frame": "list"
+  },
+  {
+   "id": "lead_placeholder",
+   "title": "3 个线索详情占位页：lead_L-0001 / lead_L-0002 / lead_L-0003",
+   "frame": "lead"
   }
  ],
  "states": [
@@ -60,45 +85,58 @@
   "card_error",
   "page_error"
  ],
- "shots": [],
+ "shots": [
+  "docs/shots/sla_warning.png",
+  "docs/shots/state_empty.png",
+  "docs/shots/state_loading.png",
+  "docs/shots/state_card_error.png",
+  "docs/shots/state_page_error.png",
+  "docs/shots/range_week.png",
+  "docs/shots/range_quarter.png"
+ ],
  "interactions": [
   {
    "id": "I1",
-   "trigger": "点击指标卡",
-   "effect": "跳转对应列表占位页，占位区显示目标路径"
+   "trigger": "点击指标卡（<a href>）",
+   "effect": "跳转到该指标对应的列表占位页 docs/list_*.html（6 张卡各去一页：new_leads→list_new_leads.html … signed_amount→list_signed_amount.html）"
   },
   {
    "id": "I2",
-   "trigger": "点击时间范围（本周/本月/本季度）",
-   "effect": "切换范围胶囊选中态，body 写入当前范围"
+   "trigger": "点击 SLA 预警线索编号（data-sla-link）",
+   "effect": "跳转到该线索的详情占位页 docs/lead_L-0001.html / lead_L-0002.html / lead_L-0003.html"
   },
   {
    "id": "I3",
-   "trigger": "勾选今日任务的复选框",
-   "effect": "该行 data-done 变 1，body 的已完成计数增加"
+   "trigger": "点击时间范围胶囊（本周 / 本月 / 本季度）",
+   "effect": "跳转到对应范围画板 range_week.html / range_month.html / range_quarter.html；随范围变化：6 张卡数值与环比、目标环形图（目标面积、完成率、目标口径）；不随范围变化：今日任务、SLA 预警、公海提醒、快捷按钮"
   },
   {
    "id": "I4",
-   "trigger": "点击状态帧胶囊",
-   "effect": "切换到对应状态帧画板"
+   "trigger": "勾选今日任务的复选框（data-task-idx）",
+   "effect": "该行 data-done 由 0 变 1，body 的 data-tasks-done 计数增加"
   },
   {
    "id": "I5",
+   "trigger": "点击状态帧胶囊（data-state）",
+   "effect": "只显示对应 .frame 区块，body 记下 data-frame-shown"
+  },
+  {
+   "id": "I6",
    "trigger": "点击快捷按钮（新建线索/新建报价/查看房态）",
-   "effect": "原型内为占位，不发起任何请求"
+   "effect": "占位区显示「原型占位：<按钮名>（不发起任何请求）」，body 记下 data-quick-clicked"
   }
  ],
  "mutations": [
   [
    "M1 指标卡名改一字（本月带看次数→本月带看数量）",
    "pkg/engine.py",
-   "    (\"visits\", \"本月带看次数\", \"次\", 26, 31),",
-   "    (\"visits\", \"本月带看数量\", \"次\", 26, 31),"
+   "    (\"visits\", \"本月带看次数\", \"次\"),",
+   "    (\"visits\", \"本月带看数量\", \"次\"),"
   ],
   [
    "M2 删掉一张卡（在谈报价单数）",
    "pkg/engine.py",
-   "    (\"quotes\", \"在谈报价单数\", \"单\", 9, 7),",
+   "    (\"quotes\", \"在谈报价单数\", \"单\"),",
    ""
   ],
   [
@@ -126,7 +164,7 @@
    "SLA_THRESHOLD_MIN = 30          # 首次响应剩<=60 分钟为「即将超时」"
   ],
   [
-   "M7 超时判定从 <0 改成 <=0（-35 不再算超时）",
+   "M7 超时判定从 <0 改成 <=-100（-35 不再算超时）",
    "pkg/engine.py",
    "    if remain < 0:",
    "    if remain <= -100:"
@@ -168,10 +206,10 @@
    "QUICK_ACTIONS = [\"新建线索\", \"新建报价\"]"
   ],
   [
-   "M14 目标面积 600 改 1000（完成率变 52.1%）",
+   "M14 本月目标面积 600 改 1000（完成率变 52.1%）",
    "pkg/engine.py",
-   "TARGET_AREA = 600.0             # 目标为虚构值（工单举例：签约 600 平方米）",
-   "TARGET_AREA = 1000.0             # 目标为虚构值（工单举例：签约 600 平方米）"
+   "        \"target_area\": 600.0,",
+   "        \"target_area\": 1000.0,"
   ],
   [
    "M15 状态帧少了整页报错",
@@ -184,47 +222,83 @@
    "pkg/engine.py",
    "    (\"loading\", \"指标加载骨架\"),",
    "    (\"loading\", \"指标加载中\"),"
+  ],
+  [
+   "M17 本周画板的数值抄成与本月相同（三种画板数值不再有区别）",
+   "pkg/engine.py",
+   "        \"cur\": [12, 3, 6, 2, 126.0, 420000],",
+   "        \"cur\": [48, 12, 26, 9, 520.5, 1846000],"
+  ],
+  [
+   "M18 本季度目标面积 1800 改 600（目标口径不再随范围变化）",
+   "pkg/engine.py",
+   "        \"target_area\": 1800.0,",
+   "        \"target_area\": 600.0,"
+  ],
+  [
+   "M19 指标卡链接全指向 index.html（占位页跳转失效）",
+   "pkg/page.py",
+   "            % (esc(E.list_file(key)), esc(key), esc(label), esc(E.display_value(card)),",
+   "            % (\"index.html\", esc(key), esc(label), esc(E.display_value(card)),"
+  ],
+  [
+   "M20 SLA 线索链接全指向 index.html（线索详情跳转失效）",
+   "pkg/page.py",
+   "                    % (esc(x[\"id\"]), st, esc(E.lead_file(x[\"id\"])), esc(x[\"id\"]), esc(x[\"id\"]),",
+   "                    % (esc(x[\"id\"]), st, esc(\"index.html\"), esc(x[\"id\"]), esc(x[\"id\"]),"
+  ],
+  [
+   "M21 交互说明删掉「勾选任务」的效果描述",
+   "pkg/render.py",
+   "    L.append(\"**效果**：该行 `data-done` 由 0 变 1，`body` 的 `data-tasks-done` 计数增加；取消勾选则变回 0。\")",
+   "    L.append(\"**效果**：该行标记为已完成。\")"
+  ],
+  [
+   "M22 独立空态画板的 newbie 分支被改坏（打开变成正常看板）",
+   "pkg/page.py",
+   "    elif state == \"newbie\":",
+   "    elif state == \"newbie_disabled\":"
   ]
  ],
  "acs": [
   [
    "AC1",
    "6 张指标卡名称与本单一致，每张带环比升降箭头",
-   "6 张指标卡名称与本单一致，每张带环比升降箭头 —— 两条独立验证路径：路径一从主画板 HTML 切出卡名与 delta 元素，路径二直接比对工单字面量 WANT_CARDS。逐对象：6 张卡名称逐字逐序断言、6 个 delta 逐个断言存在、6 个箭头方向逐个与前后值重算结果比对。边界：恰好 6 张且两两不同；面积单位必须是平方米、金额单位必须是元且按千分位不带小数。反证：卡名改一字后 SUMMARY 变 39/42（M1）、删一张卡后变 30/42（M2）、六张全改成上升后变 39/42（M5），均实测抓到。",
-   "python tools/verify.py   # 看 [PASS] AC1 共 10 条",
+   "6 张指标卡名称与本单一致，每张带环比升降箭头 —— 两条独立验证路径：路径一从主画板 HTML 切出卡名与 delta 元素，路径二直接比对工单字面量 WANT_CARDS。逐对象：6 张卡名称逐字逐序断言、6 个 delta 逐个断言存在、6 个箭头方向逐个与前后值重算结果比对。边界：恰好 6 张且两两不同；面积单位必须是平方米、金额单位必须是元且按千分位不带小数。反证：卡名改一字后断言变红（M1）、删一张卡后变红（M2）、六张全改成上升后变红（M5），均实测抓到。",
+   "python tools/verify.py   # 看 [PASS] [AC1] 共 10 条",
    [
-    "[PASS] AC1",
-    "[FAIL] AC1"
+    "[PASS] [AC1]",
+    "[FAIL] [AC1]"
    ]
   ],
   [
    "AC2",
    "SLA 预警区中已超时线索标红，未超时线索显示剩余分钟数（截图）",
-   "SLA 预警区中已超时线索标红，未超时线索显示剩余分钟数 —— 两条独立验证路径：路径一从渲染后 HTML 取每条线索的 data-sla-state 与单元格 class，路径二直接调 engine 的 sla_state 在 5 个取值上判定。逐对象：3 条线索逐个断言状态与文本（1 条已超时写「已超时 N 分钟」、2 条未超时写「剩余 N 分钟」）。边界：恰好 60 分钟判即将超时、61 分钟判正常，两侧都测。反证：阈值改 30 后变 38/42（M6）、超时判定改 <=-100 后变 37/42（M7）、超时文案去掉「已超时」后变 39/42（M8）。",
-   "python tools/verify.py   # 看 [PASS] AC2 共 5 条",
+   "SLA 预警区中已超时线索标红，未超时线索显示剩余分钟数 —— 两条独立验证路径：路径一从渲染后 HTML 取每条线索的 data-sla-state 与单元格 class，路径二直接调 engine 的 sla_state 在 5 个取值上判定；截图证据 docs/shots/sla_warning.png 为 1440 宽真实无头浏览器渲染。逐对象：3 条线索逐个断言状态与文本（1 条已超时写「已超时 35 分钟」、2 条未超时写「剩余 25 分钟」「剩余 50 分钟」）。边界：恰好 60 分钟判即将超时、61 分钟判正常，两侧都测。反证：阈值改 30 后变红（M6）、超时判定改 <=-100 后变红（M7）、超时文案去掉「已超时」后变红（M8）；删掉截图文件则 PNG 断言变红。",
+   "python tools/verify.py   # 看 [PASS] [AC2] 共 7 条",
    [
-    "[PASS] AC2",
-    "[FAIL] AC2"
+    "[PASS] [AC2]",
+    "[FAIL] [AC2]"
    ]
   ],
   [
    "AC3",
    "单张指标卡报错的画板中，其余 5 张卡正常显示",
-   "单张指标卡报错的画板中，其余 5 张卡正常显示 —— 两条独立验证路径：路径一在 card_error 帧内数 error 与 normal 卡的数量，路径二直接读 engine 的 ERROR_CARD_KEY 常量。逐对象：6 张卡逐个断言状态，恰好 1 张 error、5 张 normal。边界：报错卡必须是 visits；5 张 normal 卡必须仍带真实数值（不是空壳占位）。反证：把报错卡改成第一张后变 39/42（M9 实测抓到）——说明断言绑的是具体卡而不是「有一张报错就行」。",
-   "python tools/verify.py   # 看 [PASS] AC3 共 5 条",
+   "单张指标卡报错的画板中，其余 5 张卡正常显示 —— 两条独立验证路径：路径一读独立画板 docs/state_card_error.html 的卡状态（6 张里 1 error 5 normal），路径二读 engine 的 ERROR_CARD_KEY 常量与主画板 card_error 帧。逐对象：6 张卡逐个断言状态，恰好 1 张 error、5 张 normal。边界：报错卡必须是 visits；5 张 normal 卡必须仍带真实数值（不是空壳占位）。反证：把报错卡改成第一张（M9）后断言变红——说明断言绑的是具体卡而不是「有一张报错就行」。",
+   "python tools/verify.py   # 看 [PASS] [AC3] 共 6 条",
    [
-    "[PASS] AC3",
-    "[FAIL] AC3"
+    "[PASS] [AC3]",
+    "[FAIL] [AC3]"
    ]
   ],
   [
    "AC4",
    "新业务员空态、加载骨架、整页报错各有一帧画板",
-   "新业务员空态、加载骨架、整页报错各有一帧画板 —— 两条独立验证路径：路径一从 HTML 抓 frame 区块与 h4 标题，路径二比对工单字面量 WANT_STATE_LABELS。逐对象：4 种状态帧逐个断言在 DOM，名称逐字逐序相等。边界：空态必须给出新建线索出口、加载骨架必须 12 个骨架块（6 张卡 × 2 段）、整页报错必须给错误码 BOARD_UNAVAILABLE 与重试入口。反证：删掉整页报错帧后 gen 阶段即失败（M15）、状态名改字后变 39/42（M16）。",
-   "python tools/verify.py   # 看 [PASS] AC4 共 5 条",
+   "新业务员空态、加载骨架、整页报错各有一帧画板 —— 两条独立验证路径：路径一从主画板 HTML 抓 frame 区块与 h4 标题，路径二读四个独立状态画板文件（state_empty.html / state_loading.html / state_card_error.html / state_page_error.html）看它们打开即呈现本状态、且与 index.html 互不相同。逐对象：4 种状态帧逐个断言在 DOM，名称逐字逐序相等；4 张独立状态画板逐个断言内容。边界：空态必须给出新建线索出口、加载骨架必须 12 个骨架块（6 张卡 × 2 段）且 CSS 宽度为 60% / 80%、整页报错必须给错误码 BOARD_UNAVAILABLE 与重试入口。反证：删掉整页报错帧后 gen 阶段即失败（M15）、状态名改字后变红（M16）、把 newbie 分支改坏后独立画板断言变红（M22）。",
+   "python tools/verify.py   # 看 [PASS] [AC4] 共 11 条",
    [
-    "[PASS] AC4",
-    "[FAIL] AC4"
+    "[PASS] [AC4]",
+    "[FAIL] [AC4]"
    ]
   ]
  ],
@@ -235,15 +309,27 @@
   ],
   [
    "docs/range_week.html / range_month.html / range_quarter.html",
-   "三种时间范围独立画板"
+   "三种时间范围独立画板（各自一套数值、环比与目标）"
   ],
   [
-   "docs/state_empty.html / state_card_error.html",
-   "空态与单卡报错独立画板"
+   "docs/state_empty.html / state_loading.html / state_card_error.html / state_page_error.html",
+   "四种状态的独立画板，打开即呈现对应状态"
+  ],
+  [
+   "docs/list_*.html",
+   "6 个列表占位页（每张指标卡一张，点击指标卡跳转到此）"
+  ],
+  [
+   "docs/lead_L-0001.html / lead_L-0002.html / lead_L-0003.html",
+   "3 个线索详情占位页（点击 SLA 预警线索跳转到此）"
+  ],
+  [
+   "docs/shots/*.png",
+   "7 张真实截图：SLA 预警区、空态、加载骨架、单卡报错、整页报错、本周画板、本季度画板"
   ],
   [
    "docs/INTERACTION.md",
-   "交互说明（6 卡与环比、任务、SLA 阈值、公海、目标、快捷按钮、状态帧、画板清单）"
+   "交互说明（逐条「触发 → 效果」+ 6 张卡去哪一页 + 各画板清单）"
   ],
   [
    "docs/ELEMENTS.md",
@@ -251,15 +337,18 @@
   ],
   [
    "pkg/ 与 tools/",
-   "渲染引擎与 7 个自检工具（gen/verify/pytest/mutate/build_docs/pii_scan/make_zip）"
+   "渲染引擎与自检工具（gen/verify/shots/mutate/build_docs/pii_scan/make_zip/selfcheck）"
   ]
  ],
  "deps": [
-  "Python 3.11+（标准库即可跑 gen / verify / pytest / mutate）",
-  "无需浏览器、无需数据库；页面为纯静态 HTML"
+  "Python 3.11+（标准库即可跑 gen / verify / pytest / mutate / build_docs / make_zip）",
+  "不需要数据库；页面为纯静态 HTML，零外链零网络请求",
+  "断言读的是已落盘的 docs/shots/*.png 字节，不依赖浏览器；重出截图（tools/shots.py）才需要 playwright + Edge/Chromium，缺则打印 UNAVAILABLE 并如实标注未跑"
  ],
  "gates": [
   "断言对象是渲染后的 HTML 与 engine 规则常量，不读数据层；且 AC1~AC4 只取主画板区块，不整页扫（单卡报错帧里也有 5 张正常卡，整页扫会重复计数）",
   "工单字面量硬编码在 pkg/checks.py 的 WANT_* 里，与 engine 常量完全独立——拿 engine 当期望值，改坏常量时两边同变，断言必然全绿"
- ]
+ ],
+ "render_desc": "渲染器：engine + 页面模板 → 服务端渲染 HTML（主画板/范围画板/状态画板/占位页）；docs/INTERACTION.md 与 ELEMENTS.md 由 pkg/render.py 渲染",
+ "pytest_desc": "用例逐条断言渲染后的 HTML 与 engine 规则（无 CSV 期望文件）"
 }

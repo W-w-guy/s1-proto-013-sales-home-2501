@@ -10,7 +10,7 @@ import os
 import sys
 import zipfile
 
-SKIP_DIRS = {"__pycache__", ".git", "report", ".pytest_cache", ".hypothesis",
+SKIP_DIRS = {"__pycache__", ".git", "dist", ".pytest_cache", ".hypothesis",
              "_frames"}
 SKIP_FILES = {"SHA256SUMS.txt"}
 # 不进 SHA256SUMS **但仍在 zip 里**的文件：xlsx 是 zip、条目带本地时间与
@@ -23,7 +23,7 @@ SUMS_SKIP_EXT = {".xlsx", ".pdf", ".png", ".jpg", ".jpeg"}
 # 跨平台可比的对象改由 docs/render_digest.txt 给出（drawio 纯文本 sha256 + 节点/边数）。
 # 进 zip 但不进 SHA256SUMS 的路径前缀：截图是浏览器渲染产物，换浏览器/换平台
 # 重新生成后字节就会变，列进校验和会让买家跑一遍 gen 就 mismatch（#2757 实测）。
-SUMS_SKIP_PREFIX = ("docs/shots/", "docs/_frames/")
+SUMS_SKIP_PREFIX = ("docs/shots/", "docs/_frames/", "report/")
 FIXED_DT = (2026, 1, 1, 0, 0, 0)
 
 
