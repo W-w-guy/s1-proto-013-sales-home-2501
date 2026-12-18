@@ -356,7 +356,7 @@ def main():
             all(x["id"].startswith("L-") for x in E.SLA_LEADS),
             "企业=%s" % [c["company"] for c in E.SLA_LEADS])
     # 自证样例用字符串拼接：直接写完整号码/邮箱会被自家 PII 扫描命中
-    SAMPLES = [("\d" * 11, "138" + "0" * 8),
+    SAMPLES = [(r"\d" * 11, "138" + "0" * 8),
                (r"[\w.]+@[\w.]+", "sample" + "@" + "example.invalid")]
     for rx, sample in SAMPLES:
         K.check("[约束] 禁止正则 %r 能命中违规样例（先自证有判别力）" % rx,

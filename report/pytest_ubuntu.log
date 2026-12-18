@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+collecting ... collected 28 items
+
+tests/test_board.py::test_four_frames PASSED                             [  3%]
+tests/test_board.py::test_toggle_task PASSED                             [  7%]
+tests/test_board.py::test_sla_links_go_to_three_lead_pages PASSED        [ 10%]
+tests/test_board.py::test_units_verbatim PASSED                          [ 14%]
+tests/test_board.py::test_no_real_pii PASSED                             [ 17%]
+tests/test_board.py::test_sla_state_boundary[61-normal] PASSED           [ 21%]
+tests/test_board.py::test_target_ring_per_range[range_month.html-86.8-600-\u672c\u6708\u76ee\u6807\u5b8c\u6210\u7387] PASSED [ 25%]
+tests/test_board.py::test_target_rate PASSED                             [ 28%]
+tests/test_board.py::test_fiction_names PASSED                           [ 32%]
+tests/test_board.py::test_skeleton_width_is_valid_css PASSED             [ 35%]
+tests/test_board.py::test_sla_state_boundary[0-soon] PASSED              [ 39%]
+tests/test_board.py::test_quick_actions_and_ranges PASSED                [ 42%]
+tests/test_board.py::test_sla_state_boundary[-35-overdue] PASSED         [ 46%]
+tests/test_board.py::test_target_ring_per_range[range_week.html-63.0-200-\u672c\u5468\u76ee\u6807\u5b8c\u6210\u7387] PASSED [ 50%]
+tests/test_board.py::test_six_cards_names PASSED                         [ 53%]
+tests/test_board.py::test_sla_overdue_marked_red PASSED                  [ 57%]
+tests/test_board.py::test_sla_state_boundary[25-soon] PASSED             [ 60%]
+tests/test_board.py::test_state_boards_render_their_own_state PASSED     [ 64%]
+tests/test_board.py::test_card_error_keeps_other_five PASSED             [ 67%]
+tests/test_board.py::test_card_links_go_to_six_distinct_pages PASSED     [ 71%]
+tests/test_board.py::test_range_pills_are_real_links PASSED              [ 75%]
+tests/test_board.py::test_sla_state_boundary[60-soon] PASSED             [ 78%]
+tests/test_board.py::test_three_range_boards_have_different_numbers PASSED [ 82%]
+tests/test_board.py::test_tasks_sorted_and_kinds PASSED                  [ 85%]
+tests/test_board.py::test_screenshots_are_real_png PASSED                [ 89%]
+tests/test_board.py::test_target_ring_per_range[range_quarter.html-82.5-1800-\u672c\u5b63\u5ea6\u76ee\u6807\u5b8c\u6210\u7387] PASSED [ 92%]
+tests/test_board.py::test_interaction_md_covers_triggers_and_effects PASSED [ 96%]
+tests/test_board.py::test_every_card_has_delta PASSED                    [100%]
+
+============================== 28 passed in 0.24s ==============================
